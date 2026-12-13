@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeCraft - Aprende Python en Minecraft</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+    <div class="mc-container">
+        <header class="mc-header">
+            <h1 class="mc-title">⛏️ CodeCraft: Misión Python 🐍</h1>
+            <div class="mc-hud">
+                <div class="hud-badge">Nivel: <span id="level-num">1</span> / 4</div>
+                <div class="hud-badge">Diamantes: 💎 <span id="diamonds-count">0</span></div>
+            </div>
+        </header>
+
+        <main class="workspace">
+            <!-- Escenario estilo Minecraft -->
+            <section class="world-panel">
+                <div id="mission-box" class="mission-box">
+                    Misión: Lleva al Agente hasta el diamante usando comandos de Python.
+                </div>
+                <div id="mc-grid" class="mc-grid"></div>
+                <div id="console-output" class="console-output">
+                    > Consola Python lista...
+                </div>
+            </section>
+
+            <!-- Editor de código Python -->
+            <section class="editor-panel">
+                <div class="editor-header">
+                    <span>📄 script_agente.py</span>
+                    <button id="hint-btn" class="mc-btn btn-gold">💡 Pista</button>
+                </div>
+
+                <!-- Botones rápidos de ayuda sintáctica -->
+                <div class="quick-commands">
+                    <button class="cmd-chip" data-cmd="agente.avanzar()">agente.avanzar()</button>
+                    <button class="cmd-chip" data-cmd="agente.girar_derecha()">agente.girar_derecha()</button>
+                    <button class="cmd-chip" data-cmd="agente.girar_izquierda()">agente.girar_izquierda()</button>
+                    <button class="cmd-chip" data-cmd="agente.picar()">agente.picar()</button>
+                    <button class="cmd-chip" data-cmd="for i in range(3):&#10;    agente.avanzar()">ciclo for</button>
+                </div>
+
+                <textarea id="code-editor" class="code-editor" spellcheck="false" placeholder="# Escribe tus comandos de Python aquí..."></textarea>
+
+                <div class="editor-actions">
+                    <button id="run-btn" class="mc-btn btn-green">▶ Ejecutar Código</button>
+                    <button id="reset-btn" class="mc-btn btn-red">🔄 Reiniciar Nivel</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de Nivel Completado -->
+    <div id="win-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>💎 ¡Misión Completada! ⛏️</h2>
+            <p id="win-message">¡Tu código Python funcionó a la perfección!</p>
+            <button id="next-btn" class="mc-btn btn-green">Siguiente Nivel ➔</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
